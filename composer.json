@@ -1,0 +1,45 @@
+{
+    "name": "survos/voice-bundle",
+    "description": "Text to speech as stored, content-addressed clips: one VoiceLibrary service, named engines (VoiceStudio, OpenAI, macOS say), public S3 URLs, and a Messenger queue.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": ["symfony", "text-to-speech", "tts", "voice", "speech", "flysystem", "s3", "voicestudio"],
+    "autoload": {
+        "psr-4": {
+            "Survos\\VoiceBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Survos\\VoiceBundle\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.5",
+        "league/flysystem": "^3.29",
+        "psr/cache": "^3.0",
+        "survos/kit-bundle": "^2.45",
+        "symfony/console": "^8.0",
+        "symfony/filesystem": "^8.0",
+        "symfony/framework-bundle": "^8.0",
+        "symfony/process": "^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.0",
+        "symfony/ai-platform": "^1.0.0-beta1",
+        "symfony/cache": "^8.0",
+        "symfony/messenger": "^8.0"
+    },
+    "suggest": {
+        "symfony/ai-platform": "Required by the platform and openai_compatible engine types.",
+        "symfony/ai-generic-platform": "The openai_compatible engine (VoiceStudio). Text to speech needs symfony/ai#3058: until it is released, require the tacman/ai-generic-platform fork (branch generic-tts) as a VCS repository.",
+        "symfony/ai-open-ai-platform": "A platform engine for OpenAI's speech models.",
+        "symfony/messenger": "Queued voices: VoiceLibrary::request() and GenerateVoiceHandler.",
+        "league/flysystem-bundle": "Define the voice storage (e.g. Hetzner or AWS S3) as a service."
+    },
+    "extra": {
+        "symfony": {
+            "require": "^8.0"
+        }
+    }
+}
